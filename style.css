@@ -1,0 +1,784 @@
+/* ============================================
+   VARIABLES CSS - Design System
+   ============================================ */
+:root {
+    /* Colors */
+    --color-primary: #ff0000;
+    --color-primary-dark: #cc3333;
+    --color-bg: #000000;
+    --color-text: #ffffff;
+    --color-text-dim: rgba(255, 255, 255, 0.7);
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 20px;
+    --spacing-lg: 40px;
+    --spacing-xl: 60px;
+
+    /* Font Sizes - Desktop */
+    --font-size-xs: 10px;
+    --font-size-sm: 12px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+    --font-size-3xl: 48px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Shadows */
+    --shadow-glow: 0 0 10px rgba(255, 0, 0, 0.3);
+    --shadow-glow-lg: 0 0 20px rgba(255, 0, 0, 0.5);
+    --shadow-glow-xl: 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-primary-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   BACKGROUND EFFECTS
+   ============================================ */
+.matrix-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 0, 0, 0.03) 0%, transparent 50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 0, 0, 0.4);
+    font-size: 12px;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.3;
+    }
+
+    90% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   TERMINAL CONTAINER
+   ============================================ */
+.terminal-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background:
+        linear-gradient(45deg, transparent 49%, rgba(255, 0, 0, 0.02) 50%, transparent 51%),
+        linear-gradient(-45deg, transparent 49%, rgba(255, 0, 0, 0.02) 50%, transparent 51%);
+    background-size: 20px 20px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.terminal-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.terminal-title {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.8;
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+}
+
+.main-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+    text-shadow: var(--shadow-glow);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: var(--shadow-glow);
+    }
+
+    to {
+        text-shadow: var(--shadow-glow-lg), var(--shadow-glow-xl);
+    }
+}
+
+/* ============================================
+   INPUT SECTION
+   ============================================ */
+.input-section {
+    max-width: 500px;
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.terminal-input {
+    background: rgba(255, 0, 0, 0.05);
+    border: 2px solid var(--color-primary-dark);
+    border-radius: 8px;
+    padding: 15px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+    outline: none;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-glow);
+    backdrop-filter: blur(10px);
+}
+
+.terminal-input:focus {
+    box-shadow: var(--shadow-glow-lg);
+    border-color: var(--color-primary);
+    background: rgba(255, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.terminal-input::placeholder {
+    color: var(--color-text-dim);
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+}
+
+.input-error {
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+    font-size: var(--font-size-sm);
+    color: #ff6b6b;
+    margin-top: 4px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.terminal-button {
+    background: linear-gradient(135deg, rgba(204, 51, 51, 0.2), rgba(255, 0, 0, 0.3));
+    border: 2px solid var(--color-primary-dark);
+    border-radius: 8px;
+    padding: 15px 30px;
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--shadow-glow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.terminal-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.terminal-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.terminal-button:hover {
+    background: linear-gradient(135deg, rgba(204, 51, 51, 0.3), rgba(255, 0, 0, 0.4));
+    box-shadow: var(--shadow-glow-lg);
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+}
+
+.terminal-button:active {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+}
+
+.terminal-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    background: rgba(204, 51, 51, 0.05);
+    box-shadow: 0 0 5px rgba(204, 51, 51, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.terminal-button:disabled:hover {
+    transform: none;
+    box-shadow: 0 0 5px rgba(204, 51, 51, 0.1);
+}
+
+.terminal-button.secondary {
+    background: transparent;
+    border-color: rgba(255, 0, 0, 0.6);
+    color: rgba(255, 0, 0, 0.8);
+}
+
+.terminal-button.secondary:hover {
+    background: rgba(255, 0, 0, 0.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ============================================
+   CURSOR ANIMATION
+   ============================================ */
+.cursor-blink {
+    animation: blink 1s infinite;
+    font-weight: 400;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   HEART SECTION
+   ============================================ */
+.heart-section {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-left: 0;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.loading-text {
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-primary-dark);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.heart-container {
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+    font-size: var(--font-size-base);
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: var(--spacing-xs) 0;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    color: var(--color-primary-dark);
+    text-align: left;
+}
+
+.heart-line-terminal {
+    opacity: 0;
+    animation: terminalReveal 0.3s ease-out forwards;
+    margin: 0;
+    white-space: pre;
+    font-size: var(--font-size-base);
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+    color: var(--color-primary-dark);
+    line-height: 1.0;
+    letter-spacing: 0;
+    text-shadow: 0 0 5px rgba(204, 51, 51, 0.3);
+}
+
+@keyframes terminalReveal {
+    to {
+        opacity: 1;
+    }
+}
+
+.final-message {
+    margin-top: var(--spacing-md);
+    font-family: 'Cascadia Mono', 'Courier New', monospace;
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    animation: terminalReveal 1s ease-out 0.5s forwards, heartbeat 1.5s ease-in-out 1.5s infinite;
+    opacity: 0;
+    color: var(--color-text);
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    10%,
+    30% {
+        transform: scale(1.05);
+    }
+
+    20%,
+    40% {
+        transform: scale(1);
+    }
+}
+
+.te-amo-text {
+    color: var(--color-text);
+    font-weight: bold;
+}
+
+.lover-name {
+    color: var(--color-primary-dark);
+    font-weight: bold;
+    text-shadow: var(--shadow-glow);
+}
+
+/* ============================================
+   RESTART SECTION
+   ============================================ */
+.restart-section {
+    margin-top: var(--spacing-lg);
+    animation: fadeInUp 0.8s ease-out 2s both;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.prompt {
+    color: var(--color-primary-dark);
+    font-weight: 500;
+}
+
+/* ============================================
+   CREDITS
+   ============================================ */
+.credits {
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.5);
+    z-index: 1000;
+    transition: color var(--transition-base);
+}
+
+.credits a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.credits a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-primary-dark);
+    transition: width var(--transition-base);
+}
+
+.credits a:hover {
+    color: var(--color-primary-dark);
+}
+
+.credits a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET
+   ============================================ */
+@media (max-width: 1024px) {
+    :root {
+        --font-size-3xl: 40px;
+        --font-size-2xl: 28px;
+        --font-size-xl: 20px;
+        --spacing-lg: 32px;
+        --spacing-xl: 48px;
+    }
+
+    .terminal-container {
+        padding: var(--spacing-sm);
+    }
+
+    .input-container {
+        max-width: 360px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE LANDSCAPE
+   ============================================ */
+@media (max-width: 768px) {
+    :root {
+        --font-size-3xl: 32px;
+        --font-size-2xl: 24px;
+        --font-size-xl: 18px;
+        --font-size-lg: 16px;
+        --font-size-base: 14px;
+        --spacing-lg: 24px;
+        --spacing-xl: 36px;
+    }
+
+    .terminal-header {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .terminal-title {
+        font-size: 11px;
+    }
+
+    .input-section {
+        max-width: 100%;
+        margin-top: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .input-container {
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    .terminal-input {
+        padding: 12px 16px;
+        font-size: var(--font-size-base);
+        border-radius: 6px;
+    }
+
+    .terminal-input::placeholder {
+        font-size: var(--font-size-base);
+    }
+
+    .terminal-button {
+        padding: 12px 24px;
+        font-size: var(--font-size-sm);
+        border-radius: 6px;
+    }
+
+    .heart-section {
+        padding-left: var(--spacing-xs);
+        padding-top: 8vh;
+    }
+
+    .heart-container {
+        font-size: 13px;
+        line-height: 1.1;
+        min-height: 300px;
+    }
+
+    .heart-line-terminal {
+        font-size: 13px !important;
+        line-height: 1.0 !important;
+    }
+
+    .loading-text {
+        font-size: var(--font-size-sm);
+    }
+
+    .final-message {
+        font-size: var(--font-size-base);
+        margin-top: var(--spacing-sm);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE PORTRAIT
+   ============================================ */
+@media (max-width: 480px) {
+    :root {
+        --font-size-3xl: 28px;
+        --font-size-2xl: 20px;
+        --font-size-xl: 16px;
+        --font-size-lg: 14px;
+        --font-size-base: 13px;
+        --font-size-sm: 11px;
+        --spacing-md: 16px;
+        --spacing-lg: 20px;
+        --spacing-xl: 28px;
+    }
+
+    html {
+        font-size: 14px;
+    }
+
+    .terminal-container {
+        padding: var(--spacing-xs);
+    }
+
+    .terminal-header {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .terminal-title {
+        font-size: 10px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .main-title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .input-section {
+        margin-top: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .input-container {
+        gap: 18px;
+    }
+
+    .terminal-input {
+        padding: 10px 14px;
+        font-size: var(--font-size-base);
+        border-radius: 6px;
+    }
+
+    .terminal-input::placeholder {
+        font-size: var(--font-size-base);
+    }
+
+    .terminal-button {
+        padding: 10px 20px;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        border-radius: 6px;
+    }
+
+    .heart-section {
+        padding-left: 5px;
+        padding-top: 6vh;
+    }
+
+    .heart-container {
+        font-size: 10px;
+        line-height: 1.0;
+        min-height: 250px;
+        overflow-x: auto;
+        padding-right: 10px;
+    }
+
+    .heart-line-terminal {
+        font-size: 10px !important;
+        line-height: 1.0 !important;
+    }
+
+    .loading-text {
+        font-size: 11px;
+    }
+
+    .final-message {
+        font-size: var(--font-size-sm);
+        margin-top: var(--spacing-xs);
+    }
+
+    .credits {
+        font-size: 8px;
+        bottom: 8px;
+        right: 10px;
+    }
+
+    .restart-section {
+        margin-top: var(--spacing-md);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - EXTRA SMALL DEVICES
+   ============================================ */
+@media (max-width: 360px) {
+    .heart-container {
+        font-size: 9px;
+    }
+
+    .heart-line-terminal {
+        font-size: 9px !important;
+    }
+
+    .main-title {
+        font-size: 24px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY & PERFORMANCE
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+
+    .terminal-input,
+    .terminal-button {
+        border-width: 3px;
+    }
+}
+
+/* Print styles */
+@media print {
+
+    .floating-hearts,
+    .matrix-effect,
+    .credits,
+    .terminal-button {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+}
